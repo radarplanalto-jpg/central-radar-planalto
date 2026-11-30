@@ -120,7 +120,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <p class="note" style="margin-top:16px" id="dfresh"></p>
   </div>
 </div>
-<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 3</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <script>
 {
@@ -128,7 +128,7 @@ const API='https://dyknexnipzkvlrvgdywr.supabase.co/rest/v1/rpc/', AK='eyJhbGciO
 const ST={revisao:'Para revisar',roteiro:'Para revisar',narracao:'Em produção',edicao:'Em produção',aprovado:'Aprovado para postar',publicado:'Publicado',reprovado:'Ajuste pedido'};
 const TABS=[['todos','Todos'],['revisar','Para revisar'],['producao','Em produção'],['aprovado','Aprovados'],['publicado','Publicados'],['reprovado','Ajustes']];
 const grp=s=>s==='revisao'||s==='roteiro'?'revisar':(s==='narracao'||s==='edicao'?'producao':s);
-let rows=[],tab='revisar',MT=[],PUBN=0;
+let rows=[],tab='todos',MT=[],PUBN=0;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=t=>{const m=$('msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)};
@@ -245,7 +245,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('lgo').addEventListener('click',()=>{const v=norm($('lkey').value);if(!v){$('lmsg').textContent='Digite a chave.';return}$('lmsg').textContent='Entrando…';MEMK=v;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
 $('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
 $('sair').addEventListener('click',()=>{MEMK='';try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
 load();
 }
 </script>
