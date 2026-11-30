@@ -80,6 +80,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
 @media(max-width:800px){.dgrid{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:1fr}.prev{max-width:180px;margin:0 auto;width:100%}}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
+#login[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -119,7 +120,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <p class="note" style="margin-top:16px" id="dfresh"></p>
   </div>
 </div>
-<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><input id="lkey" type="password" autocomplete="current-password" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <script>
 {
@@ -133,7 +134,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=t=>{const m=$('msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)};
 const isId=s=>/^[0-9a-f-]{36}$/i.test(s);
 function lit(t){let tag;do{tag='$q'+Math.random().toString(36).slice(2,8)+'$'}while(String(t).includes(tag));return tag+t+tag}
-const getKey=()=>{try{return localStorage.getItem('rp_key')||''}catch(e){return ''}};
+let MEMK='';const getKey=()=>{let k='';try{k=localStorage.getItem('rp_key')||''}catch(e){}return k||MEMK};const norm=v=>String(v||'').toLowerCase().replace(/[^0-9a-z]/g,'');
 async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_key:getKey()},args||{}))});
   if(!r.ok){let e={code:r.status};throw e}return r.json()}
 function showLogin(msg){$('login').hidden=false;$('lmsg').textContent=msg||''}
@@ -144,8 +145,9 @@ async function load(){
     $('fresh').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+rows.length+' fichas';
     render();
   }catch(e){
-    if(e&&(e.code===400||e.code===401||e.code===403)){try{localStorage.removeItem('rp_key')}catch(x){}showLogin('Chave inválida. Confira e tente de novo.');return}
-    $('fresh').textContent='Sem conexão ou erro ('+(e&&e.code||'erro')+'). Toque em Atualizar para tentar de novo.'}
+    if(e&&(e.code===400||e.code===401||e.code===403)){try{localStorage.removeItem('rp_key')}catch(x){}MEMK='';showLogin('Chave inválida. Confira e tente de novo.');return}
+    const m='Não consegui conectar ('+(e&&e.code||(e&&e.message)||'erro')+'). Verifique a internet e toque em Entrar de novo.';
+    $('fresh').textContent=m;if(!$('login').hidden)$('lmsg').textContent=m}
 }
 function render(){
   const c={revisar:0,producao:0,aprovado:0,publicado:0,reprovado:0};rows.forEach(r=>c[grp(r.status)]=(c[grp(r.status)]||0)+1);
@@ -240,9 +242,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.t){tab=b.dataset.t;render();return}
   if(b.dataset.a)act(b.dataset.a,b.dataset.id);
 });
-$('lgo').addEventListener('click',()=>{const v=$('lkey').value.trim();if(!v)return;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
+$('lgo').addEventListener('click',()=>{const v=norm($('lkey').value);if(!v){$('lmsg').textContent='Digite a chave.';return}$('lmsg').textContent='Entrando…';MEMK=v;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
 $('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
-$('sair').addEventListener('click',()=>{try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
+$('sair').addEventListener('click',()=>{MEMK='';try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();
 }
