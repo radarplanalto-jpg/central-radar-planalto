@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Aprovação · Radar Planalto</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14161B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Central">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADABAMAAACg8nE0AAAAJFBMVEX28+zPuobzqQC9rISwijMiIyUVFhsUFhwUFhsUFhoTFhsJDRblPPbEAAAHkklEQVR42u2Zb2wcRxmHn93zQdXSZM9qgoRDvFmw8yGkWFXTolQkKYqhcVLXhTqVMKhOS6wIFECgVkKhEQhkVagUCVHahDZOUQyh5zqWW4zUfxhDKpE20SlUDXXIeXv2RcGu7i4oNMiOZ/kwu3dzd+u7c+J+m/uS3dn1PPN75/03G+MxPtyfiQZogAZogAZogAZogAZogAZogAZogAZogAZogAZogAaov7pFvJvMXzkfAkC4tFr+tTeAaS8tQLjRTp7PZbNALGbsZm6oRkRtgGS0c/bAxMn8/bn6ld1zQ85SAYTbOfv0azll5CTGeHN3vBYRNQBEuvPpc4mSQe/NU+O9c8PVCZGtVc2zYuMPXr9QPu6dH7l8/xuxawYkW6//SSL80eV35r96PHaNJkq2/uHV3EIP538/8/CAc02RLFqPDuQWfuy9su8+V76YXOAV47HK+/u/ZxVzttRbgDcxr9jsth8N2wj30/ar4T5VV3n+tu35m1vX7MxH8m8yrwXDJ/q7hu2pzun4zhtCfaoiIHX3vvz0zm7edAO79uAkA8RR1iU7Dpwi+/Gu04s0kbj1Ed8WkS/3zA8qKS5JU8vBs8HDo4kzCcC8/UZ7UQCRPn9MXt30pQcGSiws3NbrH/+zvF7R920p7JenFxUHk9v2y4sNTzWMOFbJwmInz/V8cAaADy5IR/MmPGsRAPH5H8r43dAbT60pfx678Y0HJMEw/KHsd/+9CMDU6Ggwv2OFenjsuCTUXxd4V+ayVXOgJduGpIF74wvGqhPfcy9QmPRi7ZEsotJD634Xr5ALnPg3t6j345tqBkzdlQCI3B+vmGuc+MMthnJv1QoQdz4KwF1dVXKZM/JTBeDVbKKp6xIA0W8NV8v3DX/quIps6guI9FQvWWZD91XUA3d9AuBzd6TCOqMSq41eBSD6KEB0X5EA4da1WoD3/mhR3vjCUCE0agSIbU8C7FTnF25T51wfACs75wcVhLF4BekTAFE1/YqpzukDE76hxlfsmhnLE5SK11S+Z2EAIcuMKkCkdwTTA5nMz5rb808V34/VpmCqoVSAaGr8eVFpzvw92z0oCem3Ch4VUnLC3NT4hRSg5I2Xnygp/d67z3S4Um6hQBu5muJAbEsAdV12wT6fOFX+2rnftrtAWukKmv9WEyD9DMDtBQHptifCXOHd/vZiAZmXd9QWyS4Q2WcXEvd+9ZHI3/yzP+kLMG0gmxM1pQppIVPpvQ4VjHyL43yq4DXj9yWlgLUP3dKYzDL/pFtD0U+dHwK68h3C5IVRG0CY9bHdADyfnXDlUF3vUwnA/NWLHbPbgehzqepuarhAJO9wom2/RNU17crGAWiNTQ+6AKY4KAWcaohHWxIgrFRVBeKz24GGuwsCpGzzkRuCU5Nwo/cckKNeDjB/PWgj1t1TJLzCHgBsKUS1P3/vK8OO/8em0zCwxy6kibXv24Et3OqbnH4WiOSDIP24P3/cUdZmOvE9dlDBzL1jgDnSApxor+5Fo4CZy7vU6WD+sobCDgRkbADPBq5UVSDacsAXxwIBfTbgNpeXfif+oCoAVn0D8PrdagquAEZgIX8HNoSVfuelH0sBftIzR6yw8lYKSPcBdUEspQ8BmN8LLf2mfDgdFH1jCzDdXk2BC6wcDtpTF6B5wA6tGgmARvG2b5WGXaiJJBwg/6oluP2YC5jhvZGfhXLiL/k+F5gv3QQzJAqMr1vqFjeHGigQgBlYxXjHComEUkAGiCyTALHRVXc8XACII3JS470WYKIyIH1MLUzLXeCjRQKSyRIBIIKe2rOAmfbKClzgtjHVQo2KWZLm1q12slDIzO9DwUarHgrZ5RLA6gRgqzTza7bSupyNxwc7N7mBgLV/tNU5TWA+VQkgPgOw3k+abYBYOVwo/XccnEgmMwdf6nB9AXvndrmA7znmPwD+6lZ0UyBys3JjNtr50j97KJmFbHL8cLsvIGP/x1Y8Z7Kl3I1CAMFQ+jBg5uv4VNvr/uZ7/+qXAr4zZh63gdlgY+1qgKk+1YlyQDRIe2LHoVyhKZIC3rJZ1aGcOzwLmN5UAWAAbBjzoyAHrMnl05KytGVSQAq8esDzI2HVV8qPUWa5l1pqz7k+n1cnSsq2LGRyYw1lgaJqX2Qp+5G6uSivFgmQdWBytWJ3o1pftDEBLJeLvnQYsH0LyawBMceJBQL8QmYCs5vlZBeB+SMLA4QFRHYoh+qP+HtcJ797OM09PQ86y4oKWTfAcvna8Za8AWv4XpRTgvq9LEB9z0wcq3svwBphF5bo1XrKFIodlyu9uLSQ2RNPOc5/ZQxkjigL9S4q++dW2WQfINYBBKnaAmg+6yhp1H/PHAF40V3kSd9/N1AzdQgwu1JqHch/l7AqHgRDTJQrUyP/jbl2UR2wys9oXhUTXToG3HRa+e7gEzbngBVvg1koZN4lZX5/UZ+8E5jZvCAgpyYHDyArhc3lwFi2Gq5sTAA0W+ANyaVmFYBMHF5Ydz15xmUpf/kPhPq/uTRAA5R6UL+0KKMU0NCxxCt/wS4GmPElBjilJnK0F2mABmiABmiABmiABmiABmiABmiABmiABmiABmiABgD8H2hyuEjGRCvYAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel de trabalho calmo, direto, padrão "dashboard Claro" do usuário
+   IDEA: mesa de aprovação de uma redação — cada vídeo é uma ficha a carimbar
+   PICTURE: KPIs grandes no topo + fichas com prévia 9:16 do vídeo
+   COLOUR/TYPE: fundo azul-claro, cards brancos, ciano/turquesa; Inter
+   LAYOUT: KPIs em faixa, abas de status, fichas em grade que vira coluna no celular */
+:root{color-scheme:light dark;--bg:light-dark(#EEF6FB,#0f1a22);--card:light-dark(#fff,#16242e);--ink:light-dark(#1F3A5F,#e3eef5);--mut:light-dark(#5a6b7d,#9fb3c2);--cy:#17A2B8;--cy2:#2EC4D6;--pe:#0E6E8C;--line:light-dark(#d5e3ee,#24394a);--ok:#2E9E5B;--warn:#E08A1E;--bad:#D9534F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:0;text-wrap:balance}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cy2);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px #1f3a5f14}
+.kpi b{display:block;font-size:clamp(28px,4vw,40px);line-height:1;color:var(--cy)}
+.kpi span{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tabs button{flex:none;min-height:40px;border-radius:999px}
+.tabs button[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 3px #1f3a5f14;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
+.prev{aspect-ratio:9/16;border-radius:12px;background:linear-gradient(160deg,#14161B,#22313d);color:#F4F1EA;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;font-size:12px;overflow:hidden}
+.prev .brand{font:800 11px Inter;letter-spacing:.04em;color:#F4F1EA;margin-bottom:auto;align-self:flex-start}.prev .brand i{color:#F2A900;font-style:normal}
+.prev .pt{font:800 15px/1.15 Inter;color:#F4F1EA;text-align:left;align-self:stretch;margin:8px 0}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#F2A900;color:#14161B;font-weight:800;font-size:13px;border-radius:999px;padding:9px 14px;text-decoration:none;margin-top:auto;min-height:40px}
+.play:focus-visible{outline:3px solid var(--cy2);outline-offset:2px}
+.views{display:flex;gap:8px;margin-bottom:16px}.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 3px #1f3a5f14}
+.panel h2{font-size:16px;margin:0 0 4px}.panel .note{margin:0 0 12px}
+.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--cy2));border-radius:99px}
+.goal{margin-bottom:14px;font-size:14px}.goal small{color:var(--mut)}
+svg text{fill:var(--mut);font:12px Inter}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:8px}.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.prev strong{color:#F2A900;font-size:13px;margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-bottom:6px}
+.tag{padding:3px 9px;border-radius:999px;font-weight:700;font-size:11.5px}
+.POL{background:#dceaf7;color:#1F5C99}.ECO{background:#d4f0f2;color:#0E6E8C}.AGRO{background:#dff1d6;color:#2f7a2f}.FIN{background:#fbefd0;color:#8a5a00}.NEG{background:#e7dff4;color:#5a3fb0}
+.st{background:var(--bg);color:var(--mut)}
+.file{font:600 12.5px/1.3 ui-monospace,Menlo,monospace;color:var(--mut);overflow-wrap:anywhere}
+h3{font-size:18px;line-height:1.25;margin:4px 0 8px}
+label.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:14px;cursor:pointer}
+label.opt:hover{background:var(--bg)}
+label.opt input{margin-top:4px;accent-color:var(--cy)}
+.cnt{color:var(--mut);font-size:12px;white-space:nowrap}
+.k{font-size:12px;font-weight:700;color:var(--pe);margin:10px 0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{background:var(--bg);border-radius:6px;padding:2px 7px;font-size:12px}
+details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}
+pre{white-space:pre-wrap;font:13.5px/1.55 Inter,sans-serif;background:var(--bg);padding:12px;border-radius:10px;margin:8px 0 0}
+.src a{color:var(--pe);font-size:13px;display:block;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.adj{color:var(--warn);border-color:var(--warn)}
+textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);margin-top:8px;min-height:80px}
+.note{font-size:13px;color:var(--mut)}
+.obs{background:#fff4e5;color:#7a4a00;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+#msg.on{opacity:1}
+.empty{background:var(--card);border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
+@media(max-width:800px){.dgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:1fr}.prev{max-width:180px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){#msg{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Central de Aprovação · Radar Planalto</h1>
+      <div class="sub" id="fresh">Conectando ao banco do canal…</div>
+    </div>
+    <div style="display:flex;gap:8px"><button id="reload" type="button">Atualizar</button><button id="sair" type="button">Sair</button></div>
+  </header>
+  <nav class="views" aria-label="Seção"><button type="button" data-v="aprov" aria-pressed="true">Aprovação</button><button type="button" data-v="dash" aria-pressed="false">Dashboard</button></nav>
+  <div id="vAprov">
+  <section class="kpis" aria-label="Resumo">
+    <div class="kpi"><b id="k1">–</b><span>Para revisar</span></div>
+    <div class="kpi"><b id="k2">–</b><span>Em produção</span></div>
+    <div class="kpi"><b id="k3">–</b><span>Aprovados para postar</span></div>
+    <div class="kpi"><b id="k4">–</b><span>Publicados</span></div>
+  </section>
+  <nav class="tabs" id="tabs" aria-label="Filtrar por status"></nav>
+  <main id="list" class="grid"><div class="empty">Carregando fichas…</div></main>
+  <p class="note" style="margin-top:20px">Prévia: toque em <b>Assistir prévia</b> para abrir o vídeo (não listado, só quem tem o link vê) no YouTube. Como funciona: <b>Aprovar roteiro</b> libera o vídeo para narração e edição. Quando o vídeo pronto aparecer aqui, <b>Aprovar e postar</b> autoriza a publicação no YouTube e no TikTok. <b>Pedir ajuste</b> devolve a ficha com o seu comentário.</p>
+  </div>
+  <div id="vDash" hidden>
+    <section class="kpis" aria-label="Números do canal">
+      <div class="kpi"><b id="d1">–</b><span>Inscritos YouTube</span></div>
+      <div class="kpi"><b id="d2">–</b><span>Seguidores TikTok</span></div>
+      <div class="kpi"><b id="d3">–</b><span>Visualizações (total)</span></div>
+      <div class="kpi"><b id="d4">–</b><span>Vídeos publicados</span></div>
+    </section>
+    <div class="dgrid">
+      <section class="panel"><h2>Visualizações por dia</h2><p class="note">YouTube e TikTok, últimos 30 dias</p><div id="chViews"></div><div class="legend"><span style="--c:#17A2B8">YouTube</span><span style="--c:#1F3A5F">TikTok</span></div></section>
+      <section class="panel"><h2>Caminho da monetização</h2><p class="note">Metas oficiais de cada plataforma</p><div id="goals"></div></section>
+      <section class="panel"><h2>Fichas por tema</h2><p class="note">Política, Economia, Agro, Finanças e Negócios Digitais</p><div id="chTema"></div></section>
+      <section class="panel"><h2>Fichas por status</h2><p class="note">Do roteiro à publicação</p><div id="chStatus"></div></section>
+    </div>
+    <p class="note" style="margin-top:16px" id="dfresh"></p>
+  </div>
+</div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><input id="lkey" type="password" autocomplete="current-password" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+{
+const API='https://dyknexnipzkvlrvgdywr.supabase.co/rest/v1/rpc/', AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR5a25leG5pcHprdmxydmdkeXdyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzE1MjAsImV4cCI6MjExMTU0NzUyMH0.qd0l0_fw6WB7DDMYhPvLnqIYX_ZbHBKejYqfsyTfEh0';
+const ST={revisao:'Para revisar',roteiro:'Para revisar',narracao:'Em produção',edicao:'Em produção',aprovado:'Aprovado para postar',publicado:'Publicado',reprovado:'Ajuste pedido'};
+const TABS=[['todos','Todos'],['revisar','Para revisar'],['producao','Em produção'],['aprovado','Aprovados'],['publicado','Publicados'],['reprovado','Ajustes']];
+const grp=s=>s==='revisao'||s==='roteiro'?'revisar':(s==='narracao'||s==='edicao'?'producao':s);
+let rows=[],tab='revisar',MT=[],PUBN=0;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const m=$('msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)};
+const isId=s=>/^[0-9a-f-]{36}$/i.test(s);
+function lit(t){let tag;do{tag='$q'+Math.random().toString(36).slice(2,8)+'$'}while(String(t).includes(tag));return tag+t+tag}
+const getKey=()=>{try{return localStorage.getItem('rp_key')||''}catch(e){return ''}};
+async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_key:getKey()},args||{}))});
+  if(!r.ok){let e={code:r.status};throw e}return r.json()}
+function showLogin(msg){$('login').hidden=false;$('lmsg').textContent=msg||''}
+async function load(){
+  if(!getKey()){showLogin();return}
+  try{
+    const d=await rpc('central_dados');rows=d.videos||[];MT=d.metricas||[];PUBN=d.pub||0;$('login').hidden=true;
+    $('fresh').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+rows.length+' fichas';
+    render();
+  }catch(e){
+    if(e&&(e.code===400||e.code===401||e.code===403)){try{localStorage.removeItem('rp_key')}catch(x){}showLogin('Chave inválida. Confira e tente de novo.');return}
+    $('fresh').textContent='Sem conexão ou erro ('+(e&&e.code||'erro')+'). Toque em Atualizar para tentar de novo.'}
+}
+function render(){
+  const c={revisar:0,producao:0,aprovado:0,publicado:0,reprovado:0};rows.forEach(r=>c[grp(r.status)]=(c[grp(r.status)]||0)+1);
+  $('k1').textContent=c.revisar;$('k2').textContent=c.producao;$('k3').textContent=c.aprovado;$('k4').textContent=c.publicado;
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}">${l}${k==='todos'?'':' ('+(c[k]||0)+')'}</button>`).join('');
+  const list=rows.filter(r=>tab==='todos'||grp(r.status)===tab);
+  if(!list.length){$('list').innerHTML='<div class="empty">Nada por aqui agora.</div>';return}
+  $('list').innerHTML=list.map(card).join('');
+}
+function card(r){
+  const opts=(r.titulos_opcoes&&r.titulos_opcoes.length?r.titulos_opcoes:[r.titulo_youtube]).filter(Boolean);
+  const hasVideo=(r.video_url&&/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(r.video_url))||!!r.arquivo_url;
+  const fontes=(Array.isArray(r.fontes)?r.fontes:[]).filter(f=>/^https:\/\//.test(f.url||'')).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.veiculo||f.url)}</a>`).join('');
+  const d=String(r.data_ref||'').split('-').reverse().join('/');
+  const canAct=grp(r.status)==='revisar'||(grp(r.status)==='producao'&&hasVideo)||r.status==='reprovado';
+  return `<article class="card" id="c-${esc(r.id)}">
+   <div class="prev">${hasVideo?`<span class="brand">RADAR <i>PLANALTO</i></span><span class="pt">${esc(r.titulo_youtube)}</span><span>${esc(r.duracao_seg||'')} s · 9:16</span>${/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(r.video_url||'')?`<a class="play" href="${esc(r.video_url)}" target="_blank" rel="noopener">▶ Assistir no YouTube${r.arquivo_url?" (versão antiga)":""}</a>`:''}${r.arquivo_url?`<a class="play" style="margin-top:8px;background:#fff;color:#0b5c6b" href="${esc(r.arquivo_url)}" target="_blank" rel="noopener">⬇ Baixar e assistir NOVA versão</a>`:''}`:r.arquivo_url?`<span class="brand">RADAR <i>PLANALTO</i></span><span class="pt">${esc(r.titulo_youtube)}</span><span>${esc(r.duracao_seg||'')} s · 9:16</span><a class="play" href="${esc(r.arquivo_url)}" target="_blank" rel="noopener">⬇ Baixar e assistir prévia</a>`:`<strong>Vídeo em produção</strong>A prévia aparece aqui quando o vídeo ficar pronto.<br><br>${esc(r.duracao_seg||'')} s · 9:16`}</div>
+   <div>
+    <div class="meta"><span class="tag ${esc(r.tema)}">${esc(r.tema)}</span><span class="tag st">${esc(ST[r.status]||r.status)}</span><span>${esc(d)} · ${esc(r.formato||'')}</span></div>
+    <div class="file">${esc(r.nome_arquivo)}</div>
+    <h3>${esc(r.titulo_youtube)}</h3>
+    <div class="k">Título do YouTube (escolha 1)</div>
+    ${opts.map((t,i)=>`<label class="opt"><input type="radio" name="t-${esc(r.id)}" value="${i}" ${t===r.titulo_youtube?'checked':''}><span>${esc(t)} <span class="cnt">${String(t).length}/60</span></span></label>`).join('')}
+    <div class="k">Legenda do TikTok</div><div style="font-size:14px">${esc(r.legenda_tiktok)}</div>
+    <div class="k">Hashtags</div><div class="chips">${(r.hashtags||[]).map(h=>`<span>${esc(h)}</span>`).join('')}</div>
+    <details><summary>Roteiro completo</summary><pre>${esc(r.roteiro)}</pre></details>
+    <details><summary>Tags, descrição e fontes</summary><div class="chips" style="margin-top:8px">${(r.tags||[]).map(h=>`<span>${esc(h)}</span>`).join('')}</div><pre>${esc(r.descricao)}</pre><div class="src">${fontes}</div></details>
+    ${r.observacao_revisao?`<div class="obs">Seu pedido de ajuste: ${esc(r.observacao_revisao)}</div>`:''}
+    ${canAct?`<div class="acts">
+      <button class="ok" type="button" data-a="ok" data-id="${esc(r.id)}">${hasVideo?'Aprovar e postar':'Aprovar roteiro'}</button>
+      <button class="adj" type="button" data-a="adj" data-id="${esc(r.id)}">Pedir ajuste</button></div>
+      <div id="f-${esc(r.id)}" hidden><textarea id="o-${esc(r.id)}" placeholder="O que precisa mudar? (ex.: trocar o gancho, citar outra fonte)"></textarea><div class="acts"><button type="button" data-a="send" data-id="${esc(r.id)}">Enviar ajuste</button></div></div>`:''}
+   </div></article>`;
+}
+async function act(a,id){
+  if(!isId(id))return;
+  const r=rows.find(x=>x.id===id);if(!r)return;
+  if(a==='adj'){const f=$('f-'+id);f.hidden=!f.hidden;if(!f.hidden)$('o-'+id).focus();return}
+  try{
+    if(a==='ok'){
+      const sel=document.querySelector(`input[name="t-${id}"]:checked`);
+      const opts=(r.titulos_opcoes&&r.titulos_opcoes.length?r.titulos_opcoes:[r.titulo_youtube]);
+      const t=sel?opts[+sel.value]:r.titulo_youtube;
+      const novo=r.video_url?'aprovado':'narracao';
+      await rpc('central_aprovar',{p_id:id,p_titulo:t});
+      toast(novo==='aprovado'?'Aprovado: o vídeo entra na fila de postagem.':'Roteiro aprovado: segue para narração e edição.');
+    }
+    if(a==='send'){
+      const o=$('o-'+id).value.trim();if(!o){toast('Escreva o que precisa mudar.');return}
+      await rpc('central_ajuste',{p_id:id,p_obs:o});
+      toast('Ajuste enviado. O agente refaz a ficha.');
+    }
+    await load();
+  }catch(e){toast('Não foi possível salvar ('+(e&&e.code||'erro')+'). Tente de novo.')}
+}
+const fmt=n=>Number(n||0).toLocaleString('pt-BR');
+async function dash(){
+  try{
+    const m=MT;const pub=[{n:PUBN}];
+    const last=p=>m.filter(x=>x.p===p).slice(-1)[0]||{};
+    const yt=last('youtube'),tt=last('tiktok');
+    $('d1').textContent=fmt(yt.s);$('d2').textContent=fmt(tt.s);$('d3').textContent=fmt(+(yt.v||0)+ +(tt.v||0));$('d4').textContent=fmt(pub[0]&&pub[0].n);
+    // linhas
+    const days=[...new Set(m.map(x=>x.d))];const W=520,H=200,P=30;
+    const mx=Math.max(10,...m.map(x=>+x.v||0));
+    const X=i=>P+(days.length<2?(W-2*P)/2:i*(W-2*P)/(days.length-1)),Y=v=>H-P-(v/mx)*(H-2*P);
+    const line=(p,c)=>{const pts=days.map((d,i)=>{const r=m.find(x=>x.p===p&&x.d===d);return [X(i),Y(r?+r.v:0)]});
+      return `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.map(a=>a.join(',')).join(' ')}"/>`+pts.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="3.5" fill="${c}"/>`).join('')};
+    $('chViews').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Visualizações por dia">
+      ${[0,.5,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${Y(mx*f)}" y2="${Y(mx*f)}" stroke="currentColor" opacity=".12"/><text x="2" y="${Y(mx*f)+4}">${fmt(Math.round(mx*f))}</text>`).join('')}
+      ${line('youtube','#17A2B8')}${line('tiktok','#1F3A5F')}
+      ${days.map((d,i)=>i%Math.max(1,Math.ceil(days.length/6))===0?`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${d.slice(8)}/${d.slice(5,7)}</text>`:'').join('')}</svg>`;
+    const g=(lab,v,meta,un)=>{const pc=Math.min(100,(+v||0)/meta*100);return `<div class="goal"><b>${lab}</b><div class="bar"><i style="width:${Math.max(pc,1)}%"></i></div><small>${fmt(v)} de ${fmt(meta)} ${un} · ${pc.toFixed(1)}%</small></div>`};
+    $('goals').innerHTML='<div class="k">YouTube (Programa de Parcerias)</div>'+g('Inscritos',yt.s,1000,'inscritos')+g('Visualizações de Shorts em 90 dias',yt.vs,10000000,'views')+
+      '<div class="k">TikTok (Creator Rewards)</div>'+g('Seguidores',tt.s,10000,'seguidores')+g('Visualizações em 30 dias',m.filter(x=>x.p==='tiktok').reduce((a,x)=>a+(+x.v||0),0),100000,'views');
+    // barras tema
+    const tc={POL:0,ECO:0,AGRO:0,FIN:0,NEG:0};rows.forEach(r=>tc[r.tema]=(tc[r.tema]||0)+1);const tm=Math.max(1,...Object.values(tc));
+    const nomes={POL:'Política',ECO:'Economia',AGRO:'Agro',FIN:'Finanças',NEG:'Negócios Digitais'};
+    $('chTema').innerHTML=Object.entries(tc).map(([k,v])=>`<div class="goal"><b>${nomes[k]||k}</b> <small>${v}</small><div class="bar"><i style="width:${v/tm*100}%"></i></div></div>`).join('');
+    // donut status
+    const sc={};rows.forEach(r=>{const k=ST[r.status]||r.status;sc[k]=(sc[k]||0)+1});
+    const cols=['#17A2B8','#2EC4D6','#0E6E8C','#1F3A5F','#E08A1E'];const tot=rows.length||1;let a0=0;
+    const arcs=Object.entries(sc).map(([k,v],i)=>{const a1=a0+v/tot*2*Math.PI;const L=a1-a0>Math.PI?1:0;const p=(a)=>[100+70*Math.sin(a),100-70*Math.cos(a)];const [x0,y0]=p(a0),[x1,y1]=p(Math.min(a1,a0+2*Math.PI-0.0001));a0=a1;
+      return `<path d="M${x0} ${y0} A70 70 0 ${L} 1 ${x1} ${y1}" fill="none" stroke="${cols[i%5]}" stroke-width="26"/>`}).join('');
+    $('chStatus').innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 200 200" width="170" role="img" aria-label="Fichas por status">${arcs}<text x="100" y="98" text-anchor="middle" style="font:800 30px Inter;fill:var(--ink)">${rows.length}</text><text x="100" y="120" text-anchor="middle">fichas</text></svg><div class="legend" style="flex-direction:column">${Object.entries(sc).map(([k,v],i)=>`<span style="--c:${cols[i%5]}">${esc(k)}: ${v}</span>`).join('')}</div></div>`;
+    $('dfresh').textContent='Métricas coletadas diariamente pelo agente. Última leitura: '+(yt.d||'—').split('-').reverse().join('/')+'.';
+  }catch(e){$('dfresh').textContent='Não consegui ler as métricas ('+(e&&e.code||'erro')+').'}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('vAprov').hidden=b.dataset.v!=='aprov';$('vDash').hidden=b.dataset.v!=='dash';if(b.dataset.v==='dash')dash();return}
+  if(b.id==='reload'){load().then(()=>{if(!$('vDash').hidden)dash()});return}
+  if(b.dataset.t){tab=b.dataset.t;render();return}
+  if(b.dataset.a)act(b.dataset.a,b.dataset.id);
+});
+$('lgo').addEventListener('click',()=>{const v=$('lkey').value.trim();if(!v)return;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
+$('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
+$('sair').addEventListener('click',()=>{try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();
+}
+</script>
+</body>
+</html>
