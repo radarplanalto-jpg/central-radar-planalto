@@ -77,6 +77,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
 #msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
 #msg.on{opacity:1}
 .empty{background:var(--card);border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
+.per{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px}.per button{min-height:36px;border-radius:999px;padding:0 14px}.per button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.per input{font:15px Inter;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card);color:var(--ink)}
 @media(max-width:800px){.dgrid{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:1fr}.prev{max-width:180px;margin:0 auto;width:100%}}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
@@ -101,6 +102,10 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <div class="kpi"><b id="k4">–</b><span>Publicados</span></div>
   </section>
   <nav class="tabs" id="tabs" aria-label="Filtrar por status"></nav>
+  <div class="per" id="per" aria-label="Filtrar por período"><span class="note">Período:</span>
+    <button type="button" data-p="todos" aria-pressed="true">Todos</button><button type="button" data-p="hoje" aria-pressed="false">Hoje</button><button type="button" data-p="7" aria-pressed="false">7 dias</button><button type="button" data-p="30" aria-pressed="false">30 dias</button><button type="button" data-p="custom" aria-pressed="false">Escolher datas</button>
+    <span id="rng" hidden><label class="note">De <input type="date" id="d_ini"></label> <label class="note">até <input type="date" id="d_fim"></label></span>
+    <span class="note" id="perinfo"></span></div>
   <main id="list" class="grid"><div class="empty">Carregando fichas…</div></main>
   <p class="note" style="margin-top:20px">Prévia: toque em <b>Assistir prévia</b> para abrir o vídeo (não listado, só quem tem o link vê) no YouTube. Como funciona: <b>Aprovar roteiro</b> libera o vídeo para narração e edição. Quando o vídeo pronto aparecer aqui, <b>Aprovar e postar</b> autoriza a publicação no YouTube e no TikTok. <b>Pedir ajuste</b> devolve a ficha com o seu comentário.</p>
   </div>
@@ -120,7 +125,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <p class="note" style="margin-top:16px" id="dfresh"></p>
   </div>
 </div>
-<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 3</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 4</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <script>
 {
@@ -128,7 +133,7 @@ const API='https://dyknexnipzkvlrvgdywr.supabase.co/rest/v1/rpc/', AK='eyJhbGciO
 const ST={revisao:'Para revisar',roteiro:'Para revisar',narracao:'Em produção',edicao:'Em produção',aprovado:'Aprovado para postar',publicado:'Publicado',reprovado:'Ajuste pedido'};
 const TABS=[['todos','Todos'],['revisar','Para revisar'],['producao','Em produção'],['aprovado','Aprovados'],['publicado','Publicados'],['reprovado','Ajustes']];
 const grp=s=>s==='revisao'||s==='roteiro'?'revisar':(s==='narracao'||s==='edicao'?'producao':s);
-let rows=[],tab='todos',MT=[],PUBN=0;
+let rows=[],tab='todos',MT=[],PUBN=0,per='todos';const isoDia=d=>{const x=new Date(d);const p=n=>String(n).padStart(2,'0');return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())};const addDias=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return isoDia(d)};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=t=>{const m=$('msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)};
@@ -153,7 +158,12 @@ function render(){
   const c={revisar:0,producao:0,aprovado:0,publicado:0,reprovado:0};rows.forEach(r=>c[grp(r.status)]=(c[grp(r.status)]||0)+1);
   $('k1').textContent=c.revisar;$('k2').textContent=c.producao;$('k3').textContent=c.aprovado;$('k4').textContent=c.publicado;
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}">${l}${k==='todos'?'':' ('+(c[k]||0)+')'}</button>`).join('');
-  const list=rows.filter(r=>tab==='todos'||grp(r.status)===tab);
+  const hoje=isoDia(new Date());let ini='0000-01-01',fim='9999-12-31';
+  if(per==='hoje'){ini=fim=hoje}else if(per==='7'){ini=addDias(-6);fim=hoje}else if(per==='30'){ini=addDias(-29);fim=hoje}
+  else if(per==='custom'){ini=$('d_ini').value||ini;fim=$('d_fim').value||fim}
+  const inP=r=>{const d=String(r.data_ref||'').slice(0,10);return d>=ini&&d<=fim};
+  const list=rows.filter(r=>(tab==='todos'||grp(r.status)===tab)&&inP(r)).sort((x,y)=>String(y.data_ref).localeCompare(String(x.data_ref))||(+y.seq||0)-(+x.seq||0));
+  $('perinfo').textContent=list.length+' ficha(s) · mais recentes primeiro';
   if(!list.length){$('list').innerHTML='<div class="empty">Nada por aqui agora.</div>';return}
   $('list').innerHTML=list.map(card).join('');
 }
@@ -240,12 +250,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.v){document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('vAprov').hidden=b.dataset.v!=='aprov';$('vDash').hidden=b.dataset.v!=='dash';if(b.dataset.v==='dash')dash();return}
   if(b.id==='reload'){load().then(()=>{if(!$('vDash').hidden)dash()});return}
   if(b.dataset.t){tab=b.dataset.t;render();return}
+  if(b.dataset.p){per=b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('rng').hidden=per!=='custom';render();return}
   if(b.dataset.a)act(b.dataset.a,b.dataset.id);
 });
+['d_ini','d_fim'].forEach(i=>$(i).addEventListener('change',render));
 $('lgo').addEventListener('click',()=>{const v=norm($('lkey').value);if(!v){$('lmsg').textContent='Digite a chave.';return}$('lmsg').textContent='Entrando…';MEMK=v;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
 $('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
 $('sair').addEventListener('click',()=>{MEMK='';try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=4').catch(()=>{});
 load();
 }
 </script>
