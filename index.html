@@ -78,6 +78,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
 #msg.on{opacity:1}
 .empty{background:var(--card);border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
 .per{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px}.per button{min-height:36px;border-radius:999px;padding:0 14px}.per button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.per input{font:15px Inter;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card);color:var(--ink)}
+.pm{margin-top:12px;padding:10px;border:1px dashed var(--line);border-radius:10px}.pm .k{margin:0 0 6px}.pm select,.pm input{font:15px Inter;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card);color:var(--ink);max-width:100%}.pm .note{margin:6px 0 0}.agd{background:#e6f7ee;color:#1d6b42;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
 @media(max-width:800px){.dgrid{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:1fr}.prev{max-width:180px;margin:0 auto;width:100%}}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
@@ -125,7 +126,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <p class="note" style="margin-top:16px" id="dfresh"></p>
   </div>
 </div>
-<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 4</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 5</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <script>
 {
@@ -186,15 +187,22 @@ function card(r){
     <details><summary>Roteiro completo</summary><pre>${esc(r.roteiro)}</pre></details>
     <details><summary>Tags, descrição e fontes</summary><div class="chips" style="margin-top:8px">${(r.tags||[]).map(h=>`<span>${esc(h)}</span>`).join('')}</div><pre>${esc(r.descricao)}</pre><div class="src">${fontes}</div></details>
     ${r.observacao_revisao?`<div class="obs">Seu pedido de ajuste: ${esc(r.observacao_revisao)}</div>`:''}
+    ${r.status==='aprovado'?`<div class="agd">Postagem: ${esc(rotPost(r))}</div><div class="acts"><button type="button" data-a="re" data-id="${esc(r.id)}">Mudar data da postagem</button></div><div id="g-${esc(r.id)}" hidden>${pm(r.id)}<div class="acts"><button type="button" data-a="resend" data-id="${esc(r.id)}">Salvar nova data</button></div></div>`:''}
+    ${canAct&&hasVideo?pm(r.id):''}
     ${canAct?`<div class="acts">
       <button class="ok" type="button" data-a="ok" data-id="${esc(r.id)}">${hasVideo?'Aprovar e postar':'Aprovar roteiro'}</button>
       <button class="adj" type="button" data-a="adj" data-id="${esc(r.id)}">Pedir ajuste</button></div>
       <div id="f-${esc(r.id)}" hidden><textarea id="o-${esc(r.id)}" placeholder="O que precisa mudar? (ex.: trocar o gancho, citar outra fonte)"></textarea><div class="acts"><button type="button" data-a="send" data-id="${esc(r.id)}">Enviar ajuste</button></div></div>`:''}
    </div></article>`;
 }
+function rotPost(r){const m=r.postar_modo,q=r.postar_em;const f=q?new Date(q).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';return m==='data'?'em '+f:m==='amanha'?'amanhã ('+f+')':'imediata (na próxima rodada, em até 1 hora)'}
+function pm(id){return `<div class="pm"><div class="k">Quando postar (ao aprovar)</div><select id="m-${esc(id)}" data-pm="${esc(id)}"><option value="imediata">Postar agora</option><option value="amanha">Amanhã, 08:00</option><option value="data">Em data específica</option></select> <input type="datetime-local" id="q-${esc(id)}" hidden><p class="note">O Publicador roda de hora em hora e publica quando chega o horário.</p></div>`}
+function modo(id){const m=$('m-'+id);const mode=m?m.value:'imediata';let q=null;if(mode==='data'){const v=$('q-'+id).value;if(!v)return null;q=new Date(v).toISOString()}return {mode,q}}
 async function act(a,id){
   if(!isId(id))return;
   const r=rows.find(x=>x.id===id);if(!r)return;
+  if(a==='re'){const g=$('g-'+id);g.hidden=!g.hidden;return}
+  if(a==='resend'){const o=modo(id);if(!o){toast('Escolha a data e a hora.');return}await rpc('central_reagendar',{p_id:id,p_modo:o.mode,p_quando:o.q});toast('Postagem reagendada.');await load();return}
   if(a==='adj'){const f=$('f-'+id);f.hidden=!f.hidden;if(!f.hidden)$('o-'+id).focus();return}
   try{
     if(a==='ok'){
@@ -202,8 +210,9 @@ async function act(a,id){
       const opts=(r.titulos_opcoes&&r.titulos_opcoes.length?r.titulos_opcoes:[r.titulo_youtube]);
       const t=sel?opts[+sel.value]:r.titulo_youtube;
       const novo=r.video_url?'aprovado':'narracao';
-      await rpc('central_aprovar',{p_id:id,p_titulo:t});
-      toast(novo==='aprovado'?'Aprovado: o vídeo entra na fila de postagem.':'Roteiro aprovado: segue para narração e edição.');
+      const o=r.video_url?modo(id):{mode:'imediata',q:null};if(!o){toast('Escolha a data e a hora da postagem.');return}
+      await rpc('central_aprovar',{p_id:id,p_titulo:t,p_modo:o.mode,p_quando:o.q});
+      toast(novo==='aprovado'?'Aprovado: '+(o.mode==='imediata'?'posta na próxima rodada.':o.mode==='amanha'?'posta amanhã às 08:00.':'postagem agendada.'):'Roteiro aprovado: segue para narração e edição.');
     }
     if(a==='send'){
       const o=$('o-'+id).value.trim();if(!o){toast('Escreva o que precisa mudar.');return}
@@ -253,11 +262,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.p){per=b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('rng').hidden=per!=='custom';render();return}
   if(b.dataset.a)act(b.dataset.a,b.dataset.id);
 });
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.pm){$('q-'+t.dataset.pm).hidden=t.value!=='data'}});
 ['d_ini','d_fim'].forEach(i=>$(i).addEventListener('change',render));
 $('lgo').addEventListener('click',()=>{const v=norm($('lkey').value);if(!v){$('lmsg').textContent='Digite a chave.';return}$('lmsg').textContent='Entrando…';MEMK=v;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
 $('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
 $('sair').addEventListener('click',()=>{MEMK='';try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=4').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=5').catch(()=>{});
 load();
 }
 </script>
