@@ -78,6 +78,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
 #msg.on{opacity:1}
 .empty{background:var(--card);border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
 .per{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px}.per button{min-height:36px;border-radius:999px;padding:0 14px}.per button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.per input{font:15px Inter;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card);color:var(--ink)}
+.nt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.nt button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-height:64px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}.nt button b{font-size:26px;line-height:1;color:var(--cy)}.nt button span{font-size:13px;color:var(--mut)}.nt button.on{border-color:var(--warn);background:#fff4e5}.nt button.on b{color:var(--warn)}.nt button[aria-pressed=true]{outline:3px solid var(--cy2)}@media(max-width:600px){.nt{grid-template-columns:1fr}.nt button{flex-direction:row;align-items:center;gap:12px}}
 .pm{margin-top:12px;padding:10px;border:1px dashed var(--line);border-radius:10px}.pm .k{margin:0 0 6px}.pm select,.pm input{font:15px Inter;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card);color:var(--ink);max-width:100%}.pm .note{margin:6px 0 0}.agd{background:#e6f7ee;color:#1d6b42;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
 @media(max-width:800px){.dgrid{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:1fr}.prev{max-width:180px;margin:0 auto;width:100%}}
@@ -96,6 +97,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
   </header>
   <nav class="views" aria-label="Seção"><button type="button" data-v="aprov" aria-pressed="true">Aprovação</button><button type="button" data-v="dash" aria-pressed="false">Dashboard</button></nav>
   <div id="vAprov">
+  <section class="nt" id="nt" aria-label="Pendências para você"></section>
   <section class="kpis" aria-label="Resumo">
     <div class="kpi"><b id="k1">–</b><span>Para revisar</span></div>
     <div class="kpi"><b id="k2">–</b><span>Em produção</span></div>
@@ -126,7 +128,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <p class="note" style="margin-top:16px" id="dfresh"></p>
   </div>
 </div>
-<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 5</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 6</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <script>
 {
@@ -163,7 +165,11 @@ function render(){
   if(per==='hoje'){ini=fim=hoje}else if(per==='7'){ini=addDias(-6);fim=hoje}else if(per==='30'){ini=addDias(-29);fim=hoje}
   else if(per==='custom'){ini=$('d_ini').value||ini;fim=$('d_fim').value||fim}
   const inP=r=>{const d=String(r.data_ref||'').slice(0,10);return d>=ini&&d<=fim};
-  const list=rows.filter(r=>(tab==='todos'||grp(r.status)===tab)&&inP(r)).sort((x,y)=>String(y.data_ref).localeCompare(String(x.data_ref))||(+y.seq||0)-(+x.seq||0));
+  const hv=r=>!!(r.video_url||r.arquivo_url);const F0={f_rot:r=>(r.status==='roteiro'||r.status==='revisao')&&!hv(r),f_vid:r=>r.status==='revisao'&&hv(r),f_pos:r=>r.status==='aprovado'};
+  const nt=[['f_rot','Aprovar roteiros',rows.filter(F0.f_rot).length],['f_vid','Aprovar vídeos',rows.filter(F0.f_vid).length],['f_pos','Aprovar postagem',rows.filter(F0.f_pos).length]];
+  $('nt').innerHTML=nt.map(([k,l,n])=>`<button type="button" data-n="${k}" class="${n?'on':''}" aria-pressed="${tab===k}"><b>${n}</b><span>${l}${n?' · toque para ver':' · nada pendente'}</span></button>`).join('');
+  const tot=nt.reduce((a,x)=>a+x[2],0);document.title=(tot?'('+tot+') ':'')+'Central de Aprovação · Radar Planalto';try{if(navigator.setAppBadge)tot?navigator.setAppBadge(tot):navigator.clearAppBadge()}catch(e){}
+  const list=rows.filter(r=>(tab==='todos'||(F0[tab]?F0[tab](r):grp(r.status)===tab))&&inP(r)).sort((x,y)=>String(y.data_ref).localeCompare(String(x.data_ref))||(+y.seq||0)-(+x.seq||0));
   $('perinfo').textContent=list.length+' ficha(s) · mais recentes primeiro';
   if(!list.length){$('list').innerHTML='<div class="empty">Nada por aqui agora.</div>';return}
   $('list').innerHTML=list.map(card).join('');
@@ -258,6 +264,7 @@ async function dash(){
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('vAprov').hidden=b.dataset.v!=='aprov';$('vDash').hidden=b.dataset.v!=='dash';if(b.dataset.v==='dash')dash();return}
   if(b.id==='reload'){load().then(()=>{if(!$('vDash').hidden)dash()});return}
+  if(b.dataset.n){tab=tab===b.dataset.n?'todos':b.dataset.n;per='todos';document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='todos'));render();return}
   if(b.dataset.t){tab=b.dataset.t;render();return}
   if(b.dataset.p){per=b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('rng').hidden=per!=='custom';render();return}
   if(b.dataset.a)act(b.dataset.a,b.dataset.id);
@@ -267,7 +274,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 $('lgo').addEventListener('click',()=>{const v=norm($('lkey').value);if(!v){$('lmsg').textContent='Digite a chave.';return}$('lmsg').textContent='Entrando…';MEMK=v;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
 $('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
 $('sair').addEventListener('click',()=>{MEMK='';try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=5').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
 load();
 }
 </script>
