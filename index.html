@@ -128,7 +128,7 @@ textarea{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);bord
     <p class="note" style="margin-top:16px" id="dfresh"></p>
   </div>
 </div>
-<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 6</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
+<div id="login" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9"><div class="panel" style="max-width:380px;width:92%"><h2 style="font-size:22px">Central de Aprovação</h2><p class="note">Radar Planalto · digite a sua chave de acesso (só na primeira vez neste aparelho).</p><p class="note" style="font-size:11px">versão 7</p><input id="lkey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Chave de acesso" style="width:100%;min-height:46px;font:16px Inter;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)"><div class="acts"><button id="lgo" class="ok" type="button">Entrar</button></div><p class="note" id="lmsg" style="color:var(--bad)"></p></div></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <script>
 {
@@ -193,7 +193,7 @@ function card(r){
     <details><summary>Roteiro completo</summary><pre>${esc(r.roteiro)}</pre></details>
     <details><summary>Tags, descrição e fontes</summary><div class="chips" style="margin-top:8px">${(r.tags||[]).map(h=>`<span>${esc(h)}</span>`).join('')}</div><pre>${esc(r.descricao)}</pre><div class="src">${fontes}</div></details>
     ${r.observacao_revisao?`<div class="obs">Seu pedido de ajuste: ${esc(r.observacao_revisao)}</div>`:''}
-    ${r.status==='aprovado'?`<div class="agd">Postagem: ${esc(rotPost(r))}</div><div class="acts"><button type="button" data-a="re" data-id="${esc(r.id)}">Mudar data da postagem</button></div><div id="g-${esc(r.id)}" hidden>${pm(r.id)}<div class="acts"><button type="button" data-a="resend" data-id="${esc(r.id)}">Salvar nova data</button></div></div>`:''}
+    ${r.status==='aprovado'?`<div class="agd">Postagem: ${esc(rotPost(r))}</div><div class="acts"><button class="ok" type="button" disabled style="opacity:.5;cursor:not-allowed">Aprovado e postar ✓</button><button type="button" data-a="re" data-id="${esc(r.id)}">Mudar data da postagem</button><button class="ok" type="button" data-a="posted" data-id="${esc(r.id)}">Postado</button><button class="adj" type="button" data-a="del" data-id="${esc(r.id)}">Excluir</button></div><div id="g-${esc(r.id)}" hidden>${pm(r.id)}<div class="acts"><button type="button" data-a="resend" data-id="${esc(r.id)}">Salvar nova data</button></div></div>`:''}
     ${canAct&&hasVideo?pm(r.id):''}
     ${canAct?`<div class="acts">
       <button class="ok" type="button" data-a="ok" data-id="${esc(r.id)}">${hasVideo?'Aprovar e postar':'Aprovar roteiro'}</button>
@@ -209,6 +209,8 @@ async function act(a,id){
   const r=rows.find(x=>x.id===id);if(!r)return;
   if(a==='re'){const g=$('g-'+id);g.hidden=!g.hidden;return}
   if(a==='resend'){const o=modo(id);if(!o){toast('Escolha a data e a hora.');return}await rpc('central_reagendar',{p_id:id,p_modo:o.mode,p_quando:o.q});toast('Postagem reagendada.');await load();return}
+  if(a==='posted'){if(!confirm('Marcar este vídeo como POSTADO?'))return;try{await rpc('central_postado',{p_id:id});toast('Marcado como postado.');await load()}catch(e){toast('Não foi possível salvar.')}return}
+  if(a==='del'){if(!confirm('Excluir este vídeo? Você desistiu de postar. Não dá para desfazer.'))return;try{await rpc('central_excluir',{p_id:id});toast('Vídeo excluído.');await load()}catch(e){toast('Não foi possível excluir.')}return}
   if(a==='adj'){const f=$('f-'+id);f.hidden=!f.hidden;if(!f.hidden)$('o-'+id).focus();return}
   try{
     if(a==='ok'){
@@ -274,7 +276,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 $('lgo').addEventListener('click',()=>{const v=norm($('lkey').value);if(!v){$('lmsg').textContent='Digite a chave.';return}$('lmsg').textContent='Entrando…';MEMK=v;try{localStorage.setItem('rp_key',v)}catch(e){}load()});
 $('lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
 $('sair').addEventListener('click',()=>{MEMK='';try{localStorage.removeItem('rp_key')}catch(e){}showLogin('Você saiu.')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=7').catch(()=>{});
 load();
 }
 </script>
