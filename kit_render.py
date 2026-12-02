@@ -1,6 +1,7 @@
-# kit_render.py — kit de produção dos vídeos do Radar Planalto (Shorts 1080x1920), v3 (02/12/2026)
-# Usa-se no workbench do Composio (tem run_composio_tool). Rodar em NAMESPACE ISOLADO para não colidir nomes:
+# kit_render.py — produção dos vídeos do Radar Planalto (Shorts 1080x1920), v3 (02/12/2026). Voz Daniel: NUNCA mudar.
+# Uso no workbench do Composio (tem run_composio_tool e upload_local_file). Carregar em namespace isolado:
 #   NS={'run_composio_tool':run_composio_tool,'__name__':'kit'}; exec(open('/tmp/w/kit.py').read(),NS)
+#   NS['prep'](key,roteiro,tema,design); NS['render_all'](key); out,dur,cenas=NS['fin'](key,nome)
 import os, re, json, subprocess, urllib.request
 os.makedirs('/tmp/w', exist_ok=True)
 try:
@@ -8,7 +9,7 @@ try:
 except ImportError:
     subprocess.run(['pip', 'install', '-q', 'imageio-ffmpeg']); import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
-FF = imageio_ffmpeg.get_ffmpeg_exe(); W, H = 1080, 1920; VOICE = 'onwK4e9ZLuTAKqWW03F9'  # Daniel: NUNCA mudar
+FF = imageio_ffmpeg.get_ffmpeg_exe(); W, H = 1080, 1920; VOICE = 'onwK4e9ZLuTAKqWW03F9'
 TH = {'POL': dict(nome='POLÍTICA', bg=(12,14,20), card=(20,24,34), acc=(255,176,32), txt=(245,247,250), sub=(160,170,185), j='Política sem torcida.'),
       'ECO': dict(nome='ECONOMIA', bg=(5,34,46), card=(9,52,68), acc=(0,205,225), txt=(240,250,252), sub=(150,190,200), j='Economia sem economês.'),
       'AGRO': dict(nome='AGRO', bg=(244,238,220), card=(252,249,238), acc=(46,125,50), txt=(28,46,28), sub=(90,110,80), j='@radarplanalto'),
@@ -25,7 +26,7 @@ def dur(p):
 def run(c):
     r = subprocess.run(c, capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr[-800:])
-HD = re.compile(r'^\[\d+\s*[–-]\s*\d+s\]\s*(.+?)(?:\s+—\s+(.*))?$')
+HD_RE = re.compile(r'^\[\d+\s*[–-]\s*\d+s\]\s*(.+?)(?:\s+—\s+(.*))?$')
 def parse(txt):
     sc = []; cur = None
     def tela(s):
@@ -49,7 +50,7 @@ def parse(txt):
         m = re.match(r'^[“"](.+)[”"]$', ln)
         if m: cur['narr'].append(m[1].strip())
     for raw in txt.split('\n'):
-        ln = raw.strip(); m = HD.match(ln)
+        ln = raw.strip(); m = HD_RE.match(ln)
         if m:
             cur = dict(label=m[1].strip(), side='', tela='', narr=[]); sc.append(cur)
             t = re.search(r'Tela:\s*(.*)$', m[2] or '')
@@ -133,7 +134,7 @@ def frame(s, cap, p, design):
         d.rectangle([0, 70, W, 150], fill=K); d.text((50, 88), 'RADAR PLANALTO', font=F(44), fill=Y); d.text((1030, 94), 'NEGÓCIOS DIGITAIS', font=F(34), fill=(255, 107, 107), anchor='ra')
         d.text((50, 190), (n + '  ' + tag).upper(), font=F(40), fill=K)
         block(d, tela.upper() if not isf else tela, (70, 280, 1010, 1100), K if not isf else (90, 70, 20), 56 if isf else 150); prog(d, 1190, p, (230, 190, 0), K); jfill = K
-    else:  # design A (e fallback)
+    else:
         d.rectangle([0, 0, W, 14], fill=T['acc']); header(d, T, T['txt'], T['acc'])
         d.rounded_rectangle([50, 230, 1030, 1260], radius=28, fill=T['card'], outline=T['acc'], width=6); d.text((90, 270), n, font=F(86), fill=T['acc'])
         if tag:
@@ -153,11 +154,9 @@ def chunks(t, n=6):
     if c: o.append(' '.join(c))
     return o
 def prep(key, roteiro, tema, design):
-    from concurrent.futures import ThreadPoolExecutor
     sc = parse(roteiro); os.makedirs('/tmp/w/' + key, exist_ok=True)
-    for i, s in enumerate(sc): s.update(tema=tema, n=i + 1, total=len(sc), design=design, mp3='/tmp/w/%s/n%d.mp3' % (key, i + 1), key=key)
-    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda s: tts(s['narr'], s['mp3']), sc))
-    for s in sc: s['dur'] = dur(s['mp3'])
+    for i, s in enumerate(sc):
+        s.update(tema=tema, n=i + 1, total=len(sc), design=design, mp3='/tmp/w/%s/n%d.mp3' % (key, i + 1), key=key); tts(s['narr'], s['mp3']); s['dur'] = dur(s['mp3'])
     json.dump(sc, open('/tmp/w/%s/plan.json' % key, 'w'), ensure_ascii=False); return sc
 def scene(key, i):
     s = json.load(open('/tmp/w/%s/plan.json' % key))[i]; ch = chunks(s['narr']); tot = sum(len(c) for c in ch); nm = '/tmp/w/%s/s%d' % (key, i + 1); L = []; a = 0.0
